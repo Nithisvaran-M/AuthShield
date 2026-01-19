@@ -1,4 +1,4 @@
-AuthShield Pro | Advanced Password Security Suite
+AuthShield | Advanced Password Security Suite
 Enterprise-Grade Password Strength Analyzer • Real-Time Threat Intelligence • Military-Grade Security Assessment
 
 🎯 Project Vision
@@ -40,7 +40,7 @@ Security: Advanced Entropy Algorithms • Pattern Recognition • Threat Modelin
 🚀 Quick Deployment
 One-Command Setup
 bash
-git clone https://github.com/yourusername/AuthShield.git && cd AuthShield && python -m venv venv && venv\Scripts\activate && pip install Flask Flask-CORS && python server.py
+git clone https://github.com/Nithisvaran-M/AuthShield/tree/main .git && cd AuthShield && python -m venv venv && venv\Scripts\activate && pip install Flask Flask-CORS && python server.py
 Access Points
 🌐 Web Interface: Open index.html in browser
 
@@ -137,3 +137,4 @@ Phase 4: Multi-language support
 Phase 5: Chrome extension
 
 Phase 6: Mobile applications
+
