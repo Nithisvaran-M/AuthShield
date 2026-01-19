@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> AuthShield </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/48/000000/password.png">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-gif"></div>
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Auth<span>Shield</span></h1>
+            </div>
+            <p class="tagline">Advanced Password Security Analyzer</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-card">
+                    <div class="section-title">
+                        <i class="fas fa-key"></i>
+                        <h2>Password Security Check</h2>
+                    </div>
+                    
+                    <div class="input-group">
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="passwordInput" 
+                                placeholder="Enter your password to analyze..."
+                                autocomplete="off"
+                            >
+                            <button id="togglePassword" class="toggle-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button id="generatePassword" class="generate-btn" title="Generate strong password">
+                                <i class="fas fa-bolt"></i>
+                            </button>
+                        </div>
+                        
+                        <button id="analyzeBtn" class="analyze-btn">
+                            <i class="fas fa-search"></i>
+                            Analyze Security
+                        </button>
+                    </div>
+                    
+                    <div class="password-requirements">
+                        <h3>Strong Password Requirements:</h3>
+                        <ul>
+                            <li id="req-length"><i class="fas fa-check-circle"></i> At least 12 characters</li>
+                            <li id="req-uppercase"><i class="fas fa-check-circle"></i> Uppercase letters (A-Z)</li>
+                            <li id="req-lowercase"><i class="fas fa-check-circle"></i> Lowercase letters (a-z)</li>
+                            <li id="req-numbers"><i class="fas fa-check-circle"></i> Numbers (0-9)</li>
+                            <li id="req-special"><i class="fas fa-check-circle"></i> Special characters (!@#$%^&*)</li>
+                            <li id="req-unique"><i class="fas fa-check-circle"></i> No common patterns</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <!-- Strength Meter -->
+                <div class="result-card">
+                    <div class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        <h2>Security Assessment</h2>
+                    </div>
+                    
+                    <div class="strength-meter">
+                        <div class="meter-labels">
+                            <span>Very Weak</span>
+                            <span>Weak</span>
+                            <span>Fair</span>
+                            <span>Good</span>
+                            <span>Strong</span>
+                            <span>Very Strong</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="meterFill"></div>
+                        </div>
+                        <div class="strength-label" id="strengthLabel">Enter a password</div>
+                        <div class="score-display">
+                            <div class="score-box">
+                                <span class="score-title">Strength Score</span>
+                                <span class="score-value" id="scoreValue">0/100</span>
+                            </div>
+                            <div class="entropy-box">
+                                <span class="entropy-title">Entropy Bits</span>
+                                <span class="entropy-value" id="entropyValue">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detailed-feedback">
+                        <h3><i class="fas fa-info-circle"></i> Detailed Feedback</h3>
+                        <div class="feedback-content" id="feedbackContent">
+                            <p>Enter a password to receive detailed security feedback and vulnerability analysis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attack Time Estimation -->
+                <div class="result-card">
+                    <div class="section-title">
+                        <i class="fas fa-clock"></i>
+                        <h2>Attack Time Estimation</h2>
+                    </div>
+                    
+                    <div class="attack-times" id="attackTimes">
+                        <div class="attack-type">
+                            <div class="attack-info">
+                                <i class="fas fa-user"></i>
+                                <div>
+                                    <h4>Online Attack (Throttled)</h4>
+                                    <p>10 attempts per second</p>
+                                </div>
+                            </div>
+                            <div class="attack-time" id="onlineTime">--</div>
+                        </div>
+                        
+                        <div class="attack-type">
+                            <div class="attack-info">
+                                <i class="fas fa-server"></i>
+                                <div>
+                                    <h4>Offline Attack (Fast Hash)</h4>
+                                    <p>10K hashes per second</p>
+                                </div>
+                            </div>
+                            <div class="attack-time" id="offlineTime">--</div>
+                        </div>
+                        
+                        <div class="attack-type">
+                            <div class="attack-info">
+                                <i class="fas fa-bolt"></i>
+                                <div>
+                                    <h4>Offline Attack (GPU Cluster)</h4>
+                                    <p>10B hashes per second</p>
+                                </div>
+                            </div>
+                            <div class="attack-time" id="gpuTime">--</div>
+                        </div>
+                        
+                        <div class="attack-type">
+                            <div class="attack-info">
+                                <i class="fas fa-network-wired"></i>
+                                <div>
+                                    <h4>Distributed Network</h4>
+                                    <p>100T hashes per second</p>
+                                </div>
+                            </div>
+                            <div class="attack-time" id="distributedTime">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-tip">
+                        <i class="fas fa-lightbulb"></i>
+                        <p id="securityTip">A strong password should resist attacks for years. Use our generator for maximum security.</p>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="result-card">
+                    <div class="section-title">
+                        <i class="fas fa-check-double"></i>
+                        <h2>Recommendations</h2>
+                    </div>
+                    
+                    <div class="recommendations-list" id="recommendationsList">
+                        <div class="recommendation">
+                            <i class="fas fa-plus-circle"></i>
+                            <p>Enter a password to get personalized security recommendations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="password-suggestions">
+                        <h3><i class="fas fa-lightbulb"></i> Suggested Passwords</h3>
+                        <div class="suggestions-grid" id="suggestionsGrid">
+                            <!-- Generated suggestions will appear here -->
+                        </div>
+                        <button id="moreSuggestions" class="suggest-btn">
+                            <i class="fas fa-sync-alt"></i> Generate More Suggestions
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><i class="fas fa-info-circle"></i> <strong>Important:</strong> This tool analyzes passwords locally. No data is sent to servers.</p>
+            <p class="copyright">©  AuthShield Password Analyzer | Created with <i class="fas fa-heart"></i> for security awareness</p>
+        </footer>
+    </div>
+
+    <!-- Generated Password Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> Generated Secure Password</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="generated-password-display">
+                    <input type="text" id="generatedPassword" readonly>
+                    <button id="copyGenerated" class="copy-btn">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                <div class="password-strength-info">
+                    <div class="strength-indicator">
+                        <span class="strength-title">Strength:</span>
+                        <span class="strength-badge strong">Very Strong</span>
+                    </div>
+                    <div class="password-details">
+                        <p><i class="fas fa-check"></i> Length: <strong>16 characters</strong></p>
+                        <p><i class="fas fa-check"></i> Contains uppercase, lowercase, numbers, and symbols</p>
+                        <p><i class="fas fa-check"></i> High entropy: <strong>128+ bits</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="usePassword" class="use-btn">Use This Password</button>
+                <button id="regeneratePassword" class="regenerate-btn">Generate Another</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
