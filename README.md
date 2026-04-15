@@ -1,6 +1,8 @@
 AuthShield | Advanced Password Security Suite
 Enterprise-Grade Password Strength Analyzer • Real-Time Threat Intelligence • Military-Grade Security Assessment
 
+Live Demo:https://nithisvaran-m.github.io/AuthShield/
+
 🎯 Project Vision
 AuthShield Pro transforms password security analysis from a simple checklist into an intelligent security audit system. This full-stack platform combines advanced Flask backend algorithms with an immersive cyber-themed frontend to provide comprehensive password security assessment, predictive threat modeling, and actionable security intelligence.
 
